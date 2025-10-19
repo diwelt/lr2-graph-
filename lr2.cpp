@@ -151,7 +151,7 @@ public:
             DrawLine({zero.x+i,(zero.y-int((double(i)/10.0)*sin(double(i)/10.0)))}, {zero.x+i+1,(zero.y-int((double(i+1)/10.0)*sin(double(i+1)/10.0)))}, color);
         }
     }
-    bool Save_Canvas(const string& filepath)
+    bool Save_Canvas(const string& filepath, std::string magic_number)
     {
         ofstream stream(filepath, ios::binary);
         if (!stream) {
@@ -207,5 +207,5 @@ int main(int argc, char *argv[])
     canvas.DrawLine({ canvas.width / 2, 0 }, { canvas.width / 2, (canvas.height-1)}, color);
 
     canvas.DrawFunk({ canvas.width / 2, canvas.height / 2 }, canvas.width / 2 - 1,bl);
-    canvas.Save_Canvas(output);
+    canvas.Save_Canvas(output, "P6");
 }
